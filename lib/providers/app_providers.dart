@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/cart_item.dart';
 import '../models/product.dart';
@@ -13,13 +16,18 @@ final productsProvider = FutureProvider<List<Product>>((ref) {
   return ref.watch(productRepositoryProvider).fetchProducts();
 });
 
-final filterQueryProvider = StateProvider<String>((ref) => '');
+final searchQueryProvider = StateProvider<String>((ref) => '');
+final filterQueryProvider = searchQueryProvider;
 final categoryFilterProvider = StateProvider<String>((ref) => 'All');
 final sortProvider = StateProvider<String>((ref) => 'Featured');
 
+final productDetailProvider = FutureProvider.family<Product, String>((ref, id) {
+  return ref.watch(productRepositoryProvider).fetchProduct(id);
+});
+
 final filteredProductsProvider = Provider<AsyncValue<List<Product>>>((ref) {
   final products = ref.watch(productsProvider);
-  final query = ref.watch(filterQueryProvider).trim().toLowerCase();
+  final query = ref.watch(searchQueryProvider).trim().toLowerCase();
   final category = ref.watch(categoryFilterProvider);
   final sort = ref.watch(sortProvider);
 
@@ -88,8 +96,29 @@ final cartTotalProvider = Provider<double>((ref) {
 });
 
 class FavoritesNotifier extends Notifier<Set<String>> {
+  static const _storageKey = 'favorite_product_ids';
+  final _pendingOperations = <String, bool>{};
+
   @override
-  Set<String> build() => <String>{};
+  Set<String> build() {
+    unawaited(_restore());
+    return <String>{};
+  }
+
+  Future<void> _restore() async {
+    final preferences = await SharedPreferences.getInstance();
+    final savedIds = preferences.getStringList(_storageKey) ?? const [];
+    final restoredIds = savedIds.toSet();
+    for (final operation in _pendingOperations.entries) {
+      if (operation.value) {
+        restoredIds.add(operation.key);
+      } else {
+        restoredIds.remove(operation.key);
+      }
+    }
+    state = restoredIds;
+    await _persist(restoredIds);
+  }
 
   void toggle(String productId) {
     final nextState = {...state};
@@ -99,6 +128,13 @@ class FavoritesNotifier extends Notifier<Set<String>> {
       nextState.add(productId);
     }
     state = nextState;
+    _pendingOperations[productId] = nextState.contains(productId);
+    unawaited(_persist(nextState));
+  }
+
+  Future<void> _persist(Set<String> ids) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setStringList(_storageKey, ids.toList());
   }
 }
 

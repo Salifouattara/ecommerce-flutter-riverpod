@@ -55,7 +55,7 @@ class CatalogScreen extends ConsumerWidget {
                   const SizedBox(height: 22),
                   TextField(
                     onChanged: (value) =>
-                        ref.read(filterQueryProvider.notifier).state = value,
+                        ref.read(searchQueryProvider.notifier).state = value,
                     decoration: const InputDecoration(
                       hintText: 'Search products',
                       prefixIcon: Icon(Icons.search_rounded),
@@ -105,35 +105,27 @@ class CatalogScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    height: 38,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      children:
-                          [
-                            'All',
-                            'Clothing',
-                            'Shoes',
-                            'Home',
-                            'Accessories',
-                            'Tech',
-                          ].map((category) {
-                            return Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: ChoiceChip(
-                                label: Text(category),
-                                selected: selectedCategory == category,
-                                onSelected: (_) =>
-                                    ref
-                                            .read(
-                                              categoryFilterProvider.notifier,
-                                            )
-                                            .state =
-                                        category,
-                              ),
-                            );
-                          }).toList(),
+                  DropdownButtonFormField<String>(
+                    initialValue: selectedCategory,
+                    decoration: const InputDecoration(
+                      labelText: 'Filter by category',
+                      prefixIcon: Icon(Icons.category_outlined),
                     ),
+                    items: const [
+                      'All',
+                      'Clothing',
+                      'Shoes',
+                      'Home',
+                      'Accessories',
+                      'Tech',
+                    ].map((category) {
+                      return DropdownMenuItem(value: category, child: Text(category));
+                    }).toList(),
+                    onChanged: (category) {
+                      if (category != null) {
+                        ref.read(categoryFilterProvider.notifier).state = category;
+                      }
+                    },
                   ),
                 ],
               ),
@@ -187,7 +179,7 @@ class ProductCard extends ConsumerWidget {
       borderRadius: BorderRadius.circular(22),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => ProductDetailScreen(product: product),
+          builder: (_) => ProductDetailScreen(productId: product.id),
         ),
       ),
       child: Column(

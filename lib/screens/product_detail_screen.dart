@@ -1,28 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/product.dart';
 import '../providers/app_providers.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
-  const ProductDetailScreen({required this.product, super.key});
-  final Product product;
+  const ProductDetailScreen({required this.productId, super.key});
+  final String productId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isFavorite = ref.watch(favoritesProvider).contains(product.id);
+    final detail = ref.watch(productDetailProvider(productId));
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         actions: [
           IconButton(
-            onPressed: () =>
-                ref.read(favoritesProvider.notifier).toggle(product.id),
-            icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+              onPressed: detail.hasValue
+                ? () => ref.read(favoritesProvider.notifier).toggle(productId)
+                : null,
+              icon: Icon(
+              ref.watch(favoritesProvider).contains(productId)
+                ? Icons.favorite
+                : Icons.favorite_border,
+              ),
           ),
         ],
       ),
-      body: SingleChildScrollView(
+      body: detail.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => _DetailError(
+          message: error.toString(),
+          onRetry: () => ref.invalidate(productDetailProvider(productId)),
+        ),
+        data: (product) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,6 +103,34 @@ class ProductDetailScreen extends ConsumerWidget {
                 label: const Text('Add to bag'),
               ),
             ),
+          ],
+        ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailError extends StatelessWidget {
+  const _DetailError({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cloud_off_rounded, size: 42),
+            const SizedBox(height: 12),
+            const Text('Unable to load this product.'),
+            const SizedBox(height: 4),
+            Text(message, textAlign: TextAlign.center),
+            TextButton(onPressed: onRetry, child: const Text('Try again')),
           ],
         ),
       ),
