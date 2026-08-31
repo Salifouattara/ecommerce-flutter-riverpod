@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appTitle": "Noma Shop", "shop": "Shop", "saved": "Saved", "bag": "Bag", "profile": "Profile",
+  "greeting": "Good morning, Maya", "discover": "Discover your next favorite", "searchProducts": "Search products",
+  "freshFinds": "Fresh finds", "filterByCategory": "Filter by category", "noProducts": "No products match your search.",
+  "addToBag": "Add to bag", "addedToBag": "Added to your bag",
+  "favoriteAdd": "Add {product} to favorites", "@favoriteAdd": {"placeholders": {"product": {"type": "String"}}},
+  "favoriteRemove": "Remove {product} from favorites", "@favoriteRemove": {"placeholders": {"product": {"type": "String"}}},
+  "productImage": "Image of {product}", "@productImage": {"placeholders": {"product": {"type": "String"}}},
+  "yourBag": "Your bag", "bagSummary": "{count, plural, =0{No items ready to go} =1{1 item ready to go} other{{count} items ready to go}}",
+  "@bagSummary": {"placeholders": {"count": {"type": "int"}}}, "emptyBag": "Your bag is waiting for something special.",
+  "total": "Total", "checkout": "Continue to checkout", "checkoutReady": "Checkout is ready for your order.",
+  "decreaseQuantity": "Decrease quantity of {product}", "@decreaseQuantity": {"placeholders": {"product": {"type": "String"}}},
+  "increaseQuantity": "Increase quantity of {product}", "@increaseQuantity": {"placeholders": {"product": {"type": "String"}}},
+  "removeFromBag": "Remove {product} from bag", "@removeFromBag": {"placeholders": {"product": {"type": "String"}}},
+  "savedPieces": "Saved pieces", "savedSubtitle": "Your personal edit, all in one place.",
+  "emptyFavorites": "Tap the heart on a product to save it here.", "yourProfile": "Your profile",
+  "orderHistory": "Order history", "deliveryAddresses": "Delivery addresses", "notifications": "Notifications",
+  "signOut": "Sign out", "signedOut": "You have been safely signed out.", "tryAgain": "Try again",
+  "catalogError": "We could not load the catalog.", "productError": "Unable to load this product."
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/product.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/app_providers.dart';
 import 'product_detail_screen.dart';
 
@@ -10,6 +11,7 @@ class CatalogScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final products = ref.watch(filteredProductsProvider);
     final selectedCategory = ref.watch(categoryFilterProvider);
     final selectedSort = ref.watch(sortProvider);
@@ -30,12 +32,12 @@ class CatalogScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Good morning, Maya',
+                              l10n.greeting,
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Discover your next favorite',
+                              l10n.discover,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.headlineMedium,
@@ -56,10 +58,10 @@ class CatalogScreen extends ConsumerWidget {
                   TextField(
                     onChanged: (value) =>
                         ref.read(searchQueryProvider.notifier).state = value,
-                    decoration: const InputDecoration(
-                      hintText: 'Search products',
-                      prefixIcon: Icon(Icons.search_rounded),
-                      suffixIcon: Icon(Icons.tune_rounded),
+                    decoration: InputDecoration(
+                      hintText: l10n.searchProducts,
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: const Icon(Icons.tune_rounded),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -67,7 +69,7 @@ class CatalogScreen extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Fresh finds',
+                        l10n.freshFinds,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       PopupMenuButton<String>(
@@ -107,23 +109,28 @@ class CatalogScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
                     initialValue: selectedCategory,
-                    decoration: const InputDecoration(
-                      labelText: 'Filter by category',
-                      prefixIcon: Icon(Icons.category_outlined),
+                    decoration: InputDecoration(
+                      labelText: l10n.filterByCategory,
+                      prefixIcon: const Icon(Icons.category_outlined),
                     ),
-                    items: const [
-                      'All',
-                      'Clothing',
-                      'Shoes',
-                      'Home',
-                      'Accessories',
-                      'Tech',
-                    ].map((category) {
-                      return DropdownMenuItem(value: category, child: Text(category));
-                    }).toList(),
+                    items:
+                        const [
+                          'All',
+                          'Clothing',
+                          'Shoes',
+                          'Home',
+                          'Accessories',
+                          'Tech',
+                        ].map((category) {
+                          return DropdownMenuItem(
+                            value: category,
+                            child: Text(category),
+                          );
+                        }).toList(),
                     onChanged: (category) {
                       if (category != null) {
-                        ref.read(categoryFilterProvider.notifier).state = category;
+                        ref.read(categoryFilterProvider.notifier).state =
+                            category;
                       }
                     },
                   ),
@@ -141,10 +148,8 @@ class CatalogScreen extends ConsumerWidget {
               ),
             ),
             data: (items) => items.isEmpty
-                ? const SliverFillRemaining(
-                    child: Center(
-                      child: Text('No products match your search.'),
-                    ),
+                ? SliverFillRemaining(
+                    child: Center(child: Text(l10n.noProducts)),
                   )
                 : SliverPadding(
                     padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
@@ -174,6 +179,7 @@ class ProductCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final isFavorite = ref.watch(favoritesProvider).contains(product.id);
     return InkWell(
       borderRadius: BorderRadius.circular(22),
@@ -191,12 +197,17 @@ class ProductCard extends ConsumerWidget {
                 Positioned.fill(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(22),
-                    child: Image.network(
-                      product.imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const ColoredBox(
-                        color: Color(0xFFE3E8E2),
-                        child: Icon(Icons.image_outlined, size: 38),
+                    child: Semantics(
+                      image: true,
+                      label: l10n.productImage(product.name),
+                      child: Image.network(
+                        product.imageUrl,
+                        excludeFromSemantics: true,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => const ColoredBox(
+                          color: Color(0xFFE3E8E2),
+                          child: Icon(Icons.image_outlined, size: 38),
+                        ),
                       ),
                     ),
                   ),
@@ -205,6 +216,9 @@ class ProductCard extends ConsumerWidget {
                   top: 10,
                   right: 10,
                   child: IconButton.filledTonal(
+                    tooltip: isFavorite
+                        ? l10n.favoriteRemove(product.name)
+                        : l10n.favoriteAdd(product.name),
                     onPressed: () =>
                         ref.read(favoritesProvider.notifier).toggle(product.id),
                     icon: Icon(

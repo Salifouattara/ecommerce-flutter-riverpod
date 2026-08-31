@@ -41,4 +41,16 @@ void main() {
     cart.updateQuantity(product.id, 0);
     expect(container.read(cartNotifierProvider), isEmpty);
   });
+
+  test('removes a selected line and clear empties the cart', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final cart = container.read(cartNotifierProvider.notifier);
+    cart.add(product);
+    cart.remove(product.id);
+    expect(container.read(cartNotifierProvider), isEmpty);
+    cart.add(product);
+    cart.clear();
+    expect(container.read(cartTotalProvider), 0);
+  });
 }

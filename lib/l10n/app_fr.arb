@@ -1,0 +1,17 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Boutique Noma", "shop": "Boutique", "saved": "Favoris", "bag": "Panier", "profile": "Profil",
+  "greeting": "Bonjour, Maya", "discover": "Découvrez votre prochain coup de cœur", "searchProducts": "Rechercher des produits",
+  "freshFinds": "Nouveautés", "filterByCategory": "Filtrer par catégorie", "noProducts": "Aucun produit ne correspond à votre recherche.",
+  "addToBag": "Ajouter au panier", "addedToBag": "Ajouté au panier", "favoriteAdd": "Ajouter {product} aux favoris",
+  "favoriteRemove": "Retirer {product} des favoris", "productImage": "Image de {product}", "yourBag": "Votre panier",
+  "bagSummary": "{count, plural, =0{Aucun article prêt} =1{1 article prêt} other{{count} articles prêts}}",
+  "emptyBag": "Votre panier attend quelque chose de spécial.", "total": "Total", "checkout": "Passer au paiement",
+  "checkoutReady": "Votre commande est prête à être validée.", "decreaseQuantity": "Diminuer la quantité de {product}",
+  "increaseQuantity": "Augmenter la quantité de {product}", "removeFromBag": "Retirer {product} du panier",
+  "savedPieces": "Articles favoris", "savedSubtitle": "Votre sélection personnelle, réunie ici.",
+  "emptyFavorites": "Touchez le cœur d’un produit pour l’enregistrer ici.", "yourProfile": "Votre profil",
+  "orderHistory": "Historique des commandes", "deliveryAddresses": "Adresses de livraison", "notifications": "Notifications",
+  "signOut": "Se déconnecter", "signedOut": "Vous avez été déconnecté en toute sécurité.", "tryAgain": "Réessayer",
+  "catalogError": "Impossible de charger le catalogue.", "productError": "Impossible de charger ce produit."
+}

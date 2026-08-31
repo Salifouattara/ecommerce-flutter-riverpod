@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
+import '../l10n/app_localizations.dart';
 import 'cart_screen.dart';
 import 'catalog_screen.dart';
 import 'favorites_screen.dart';
@@ -19,6 +20,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final cartCount = ref
         .watch(cartNotifierProvider)
         .fold<int>(0, (sum, item) => sum + item.quantity);
@@ -35,13 +37,13 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         onDestinationSelected: (index) =>
             setState(() => _selectedIndex = index),
         destinations: [
-          const NavigationDestination(
-            icon: Icon(Icons.grid_view_rounded),
-            label: 'Shop',
+          NavigationDestination(
+            icon: const Icon(Icons.grid_view_rounded),
+            label: l10n.shop,
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.favorite_border_rounded),
-            label: 'Saved',
+          NavigationDestination(
+            icon: const Icon(Icons.favorite_border_rounded),
+            label: l10n.saved,
           ),
           NavigationDestination(
             icon: Badge(
@@ -49,11 +51,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
               label: Text('$cartCount'),
               child: const Icon(Icons.shopping_bag_outlined),
             ),
-            label: 'Bag',
+            label: l10n.bag,
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            label: 'Profile',
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline_rounded),
+            label: l10n.profile,
           ),
         ],
       ),

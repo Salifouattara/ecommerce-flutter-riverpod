@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'catalog_screen.dart';
 import '../providers/app_providers.dart';
+import '../l10n/app_localizations.dart';
 
 class FavoritesScreen extends ConsumerWidget {
   const FavoritesScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final favoriteIds = ref.watch(favoritesProvider);
     final products = ref.watch(productsProvider);
     return SafeArea(
@@ -25,22 +27,18 @@ class FavoritesScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Saved pieces',
+                  l10n.savedPieces,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Your personal edit, all in one place.',
+                  l10n.savedSubtitle,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 22),
                 Expanded(
                   child: favorites.isEmpty
-                      ? const Center(
-                          child: Text(
-                            'Tap the heart on a product to save it here.',
-                          ),
-                        )
+                      ? Center(child: Text(l10n.emptyFavorites))
                       : GridView.builder(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(

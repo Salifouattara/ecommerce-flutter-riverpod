@@ -9,8 +9,7 @@ class ProductRepository {
       imageUrl:
           'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900',
       category: 'Shoes',
-      description:
-          'A lightweight everyday sneaker with a soft knit upper and responsive cushioning.',
+      description: 'A lightweight everyday sneaker with a soft knit upper and responsive cushioning.',
       rating: 4.8,
       reviewCount: 124,
     ),
@@ -45,8 +44,7 @@ class ProductRepository {
       imageUrl:
           'https://images.unsplash.com/photo-1544816155-12df9643f363?w=900',
       category: 'Accessories',
-      description:
-          'A durable cotton canvas tote with a generous interior for everyday essentials.',
+      description: 'A durable cotton canvas tote with a generous interior for everyday essentials.',
       rating: 4.7,
       reviewCount: 203,
     ),
@@ -57,8 +55,7 @@ class ProductRepository {
       imageUrl:
           'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900',
       category: 'Tech',
-      description:
-          'Immersive wireless sound with all-day comfort and a clean studio profile.',
+      description: 'Immersive wireless sound with all-day comfort and a clean studio profile.',
       rating: 4.8,
       reviewCount: 164,
     ),
@@ -69,8 +66,7 @@ class ProductRepository {
       imageUrl:
           'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=900',
       category: 'Home',
-      description:
-          'A compact terrazzo accent table with a playful finish and solid oak legs.',
+      description: 'A compact terrazzo accent table with a playful finish and solid oak legs.',
       rating: 4.5,
       reviewCount: 39,
     ),
